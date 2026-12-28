@@ -10,6 +10,7 @@ import unittest
 REPO_ROOT = Path(__file__).resolve().parent.parent
 COMMON_SH = REPO_ROOT / "scripts" / "lib" / "common.sh"
 BOOTSTRAP_SH = REPO_ROOT / "bootstrap.sh"
+BAZZITE_STAGE_05 = REPO_ROOT / "profiles" / "bazzite" / "scripts" / "05-dev-ecosystem.sh"
 ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 
 
@@ -149,6 +150,53 @@ class TestBootstrapSuite(unittest.TestCase):
 
         self.assertNotEqual(result.returncode, 0, "Expected non-zero exit for invalid stage")
         self.assertTrue(output.strip(), "Expected an error message for invalid stage")
+
+    def test_bazzite_stage_05_recommends_release_installer(self) -> None:
+        """Stage 05 dry-run recommends GitHub Release installer rather than uv tool install."""
+        syntax = subprocess.run(
+            ["bash", "-n", str(BAZZITE_STAGE_05)],
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        self.assertEqual(syntax.returncode, 0, syntax.stderr)
+
+        expected_agentkit_cmd = (
+            "curl -fsSL https://raw.githubusercontent.com/Cooper-Wallace/agentkit/main/install.sh"
+            " | bash && agentkit apply"
+        )
+        expected_repokit_cmd = (
+            "curl -fsSL https://raw.githubusercontent.com/Cooper-Wallace/repokit/main/install.sh"
+            " | bash"
+        )
+
+        for with_local_repo in (False, True):
+            with self.subTest(with_local_repo=with_local_repo), tempfile.TemporaryDirectory() as tmpdir:
+                if with_local_repo:
+                    (Path(tmpdir) / "Projects" / "agentkit").mkdir(parents=True)
+                    (Path(tmpdir) / "Projects" / "repokit").mkdir(parents=True)
+
+                env = os.environ.copy()
+                env["HOME"] = tmpdir
+                env["PATH"] = "/usr/bin:/bin"
+
+                result = subprocess.run(
+                    ["bash", str(BAZZITE_STAGE_05), "--dry-run"],
+                    cwd=REPO_ROOT,
+                    env=env,
+                    stdin=subprocess.DEVNULL,
+                    capture_output=True,
+                    text=True,
+                    timeout=15,
+                )
+                output = strip_ansi(result.stdout + result.stderr)
+
+                self.assertEqual(result.returncode, 0, f"Stage 05 dry-run failed:\n{output}")
+                self.assertNotIn("uv tool install", output)
+                self.assertIn(expected_agentkit_cmd, output)
+                self.assertIn(expected_repokit_cmd, output)
+                if with_local_repo:
+                    self.assertIn("--from-source", output)
 
 
 if __name__ == "__main__":

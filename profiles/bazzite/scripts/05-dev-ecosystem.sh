@@ -61,10 +61,11 @@ if check_cmd agentkit; then
     log_success "agentkit CLI is installed: $(command -v agentkit)"
 elif [[ -d "${HOME}/Projects/agentkit" ]]; then
     log_warn "agentkit repo found at ${HOME}/Projects/agentkit, but 'agentkit' CLI is not on PATH."
-    log_info "  -> Install via: uv tool install --editable \"${HOME}/Projects/agentkit\""
+    log_info "  -> Install latest release: curl -fsSL https://raw.githubusercontent.com/Cooper-Wallace/agentkit/main/install.sh | bash && agentkit apply"
+    log_info "  -> Or build from local repo: bash \"${HOME}/Projects/agentkit/install.sh\" --from-source"
 else
     log_warn "agentkit CLI not found."
-    log_info "  -> Clone into ${HOME}/Projects/agentkit and run: uv tool install --editable \"${HOME}/Projects/agentkit\""
+    log_info "  -> Install latest release: curl -fsSL https://raw.githubusercontent.com/Cooper-Wallace/agentkit/main/install.sh | bash && agentkit apply"
 fi
 
 # 3. repokit
@@ -72,10 +73,11 @@ if check_cmd repokit; then
     log_success "repokit CLI is installed: $(command -v repokit)"
 elif [[ -d "${HOME}/Projects/repokit" ]]; then
     log_warn "repokit repo found at ${HOME}/Projects/repokit, but 'repokit' CLI is not on PATH."
-    log_info "  -> Install via: uv tool install --editable \"${HOME}/Projects/repokit\""
+    log_info "  -> Build & install from local repo: bash \"${HOME}/Projects/repokit/install.sh\""
+    log_info "  -> Or install latest release: curl -fsSL https://raw.githubusercontent.com/Cooper-Wallace/repokit/main/install.sh | bash"
 else
     log_warn "repokit CLI not found."
-    log_info "  -> Clone into ${HOME}/Projects/repokit and run: uv tool install --editable \"${HOME}/Projects/repokit\""
+    log_info "  -> Install latest release: curl -fsSL https://raw.githubusercontent.com/Cooper-Wallace/repokit/main/install.sh | bash"
 fi
 
 # 4. workstation-setup
