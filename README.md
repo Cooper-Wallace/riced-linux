@@ -11,7 +11,7 @@ Designed to:
 2. **Isolate Distro Ecosystems** cleanly—using APT/PPAs/Snaps/Flatpaks on Kubuntu and zero-`sudo`, zero-`rpm-ostree` Homebrew + Flatpak + `ujust` on Bazzite.
 3. **Preserve Context & Learnings** across AI agent conversations with built-in Antigravity rules, skills, ADRs, and atomic learning records.
 
-> **Repository Scope (Two-Repo Split):** `riced-linux` targets interactive **user desktop machines** (workstations, laptops, and gaming desktops). Headless Ubuntu servers belong in a separate future **`server-setup`** repository.
+> **Repository Scope (Two-Repo Split):** `riced-linux` targets interactive **user desktop machines** (workstations, laptops, and gaming desktops). Headless Ubuntu servers belong in the companion **`server-setup`** repository ([`Cooper-Wallace/server-setup`](https://github.com/Cooper-Wallace/server-setup)).
 
 ---
 
