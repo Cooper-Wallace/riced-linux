@@ -1,8 +1,8 @@
 # riced-linux (formerly RKO / riced-kubuntu-os) - Agent Directives & Architecture
 
-Welcome to the **riced-linux** repository (planned GitHub repository rename from `riced-kubuntu-os`). This repository serves as the **Layer 0** multi-distro user desktop provisioner—storing shared dotfiles, portable KDE Plasma 6 configurations, distro-specific package manifests, and atomic system learnings to replicate a customized KDE Plasma 6 Wayland desktop across **Kubuntu LTS** and **Bazzite Desktop**.
+Welcome to the **riced-linux** repository (renamed from `riced-kubuntu-os`). This repository serves as the **Layer 0** multi-distro user desktop provisioner—storing shared dotfiles, portable KDE Plasma 6 configurations, distro-specific package manifests, and atomic system learnings to replicate a customized KDE Plasma 6 Wayland desktop across **Kubuntu LTS** and **Bazzite Desktop**.
 
-> **Two-Repository Scope Boundary**: `riced-linux` targets interactive **user desktop machines** (workstations and gaming desktops). Headless Ubuntu servers belong in a separate future **`server-setup`** repository and must never be added here.
+> **Two-Repository Scope Boundary**: `riced-linux` targets interactive **user desktop machines** (workstations and gaming desktops). Headless Ubuntu servers belong in the companion **`server-setup`** repository (`Cooper-Wallace/server-setup`) and must never be added here.
 
 ## Repository Layout
 

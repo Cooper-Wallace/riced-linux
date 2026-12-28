@@ -13,11 +13,11 @@ Follow this guide when bootstrapping a fresh Kubuntu machine to match this devel
    sudo apt update && sudo apt upgrade -y
    sudo apt install -y git curl ca-certificates
    ```
-2. Clone this repository into `~/Projects/riced-kubuntu-os`:
+2. Clone this repository into `~/Projects/riced-linux`:
    ```bash
    mkdir -p ~/Projects
-   git clone https://github.com/Cooper-Wallace/riced-kubuntu-os.git ~/Projects/riced-kubuntu-os
-   cd ~/Projects/riced-kubuntu-os
+   git clone https://github.com/Cooper-Wallace/riced-linux.git ~/Projects/riced-linux
+   cd ~/Projects/riced-linux
    ```
 
 ## Phase 3: Automated Provisioning
